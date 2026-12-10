@@ -26,11 +26,11 @@
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
     <link rel="apple-touch-icon" href="./assets/icon.png" />
 
-    <!-- Typography matching the mobile app (Inter) -->
+    <!-- Typography matching the mobile app (Inter) + Devanagari for Hindi -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -38,51 +38,101 @@
   </head>
   <body>
     <main class="page">
-      <section class="card" aria-label="Bhagavad Gita Paath Download">
-        <header class="brand">
-          <img
-            src="./assets/icon.png"
-            alt="Bhagavad Gita Paath app icon"
-            class="app-icon"
-            width="88"
-            height="88"
-          />
-          <h1 class="app-name">Bhagavad Gita Paath</h1>
-        </header>
+      <section class="hero">
+        <!-- Stats strip: edit numbers in the data-count attributes -->
+        <ul class="stats" aria-label="App highlights">
+          <li class="stat">
+            <span class="stat-value"><span data-count="1000">1,000</span>+</span>
+            <span class="stat-label">Downloads</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value"><span data-count="2000">2,000</span>+</span>
+            <span class="stat-label">Hours of paath &amp; meditation</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value"><span data-count="18">18</span></span>
+            <span class="stat-label">Chapters</span>
+          </li>
+          <li class="stat">
+            <span class="stat-value"><span data-count="700">700</span></span>
+            <span class="stat-label">Shlokas</span>
+          </li>
+        </ul>
 
-        <div class="action">
-          <a
-            id="download-btn"
-            class="download-btn"
-            href="./downloads/bhagavad-gita-paath.apk"
-            download="Bhagavad-Gita-Paath.apk"
-          >
-            <svg
-              class="download-icon"
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+        <div class="card" aria-label="Bhagavad Gita Paath Download">
+          <header class="brand">
+            <img
+              src="./assets/icon.png"
+              alt="Bhagavad Gita Paath app icon"
+              class="app-icon"
+              width="88"
+              height="88"
+            />
+            <div class="brand-text">
+              <h1 class="app-name">Bhagavad Gita Paath</h1>
+              <p class="tagline">Daily Gita paath, shlok by shlok, on your Android phone</p>
+            </div>
+          </header>
+
+          <div class="action">
+            <a
+              id="download-btn"
+              class="download-btn"
+              href="./downloads/bhagavad-gita-paath.apk"
+              download="Bhagavad-Gita-Paath.apk"
             >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span id="download-label">Download Bhagavad Gita App</span>
-          </a>
+              <svg
+                class="download-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="download-label">Download Bhagavad Gita App</span>
+            </a>
 
-          <p id="download-status" class="status-text" role="status" aria-live="polite"></p>
+            <p id="download-status" class="status-text" role="status" aria-live="polite"></p>
+          </div>
         </div>
+
       </section>
+
+      <section class="reviews" aria-labelledby="reviews-title">
+        <div class="reviews-head">
+          <div class="reviews-titles">
+            <h2 id="reviews-title" class="section-title">What readers say</h2>
+            <p class="section-sub">पाठकों के अनुभव</p>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Filter reviews by language">
+            <button type="button" class="filter is-active" role="tab" aria-selected="true" data-lang="all">All</button>
+            <button type="button" class="filter" role="tab" aria-selected="false" data-lang="hi">हिन्दी</button>
+            <button type="button" class="filter" role="tab" aria-selected="false" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="review-list"></div>
+
+        <button type="button" id="show-more" class="show-more">Show more reviews</button>
+      </section>
+
+      <footer class="footer">
+        <p>कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</p>
+      </footer>
     </main>
 
     <script src="./config.js"></script>
+    <script src="./reviews.js"></script>
     <script>
       (function () {
         var config = window.GITA_APP_CONFIG || {};
@@ -105,6 +155,105 @@
             label.textContent = "Download Bhagavad Gita App";
           }, 3000);
         });
+      })();
+
+      // Stats: count up once when scrolled into view
+      (function () {
+        var nodes = document.querySelectorAll("[data-count]");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) return;
+
+        function run(el) {
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          var start = null;
+          var dur = 1200;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              run(e.target);
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.6 });
+
+        nodes.forEach(function (n) { io.observe(n); });
+      })();
+
+      // Reviews: render, filter by language, show more
+      (function () {
+        var all = window.GITA_REVIEWS || [];
+        var list = document.getElementById("review-list");
+        var moreBtn = document.getElementById("show-more");
+        var filters = document.querySelectorAll(".filter");
+        var PAGE = 6;
+        var lang = "all";
+        var shown = PAGE;
+
+        function stars(n) {
+          var s = "";
+          for (var i = 1; i <= 5; i++) {
+            s += '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" class="' +
+              (i <= n ? "on" : "off") +
+              '"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>';
+          }
+          return '<div class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + s + "</div>";
+        }
+
+        function esc(t) {
+          var d = document.createElement("div");
+          d.textContent = t;
+          return d.innerHTML;
+        }
+
+        function render() {
+          var items = all.filter(function (r) { return lang === "all" || r.lang === lang; });
+          var visible = items.slice(0, shown);
+          list.innerHTML = visible.map(function (r) {
+            return (
+              '<article class="review" lang="' + r.lang + '">' +
+                stars(r.rating) +
+                '<p class="review-text">' + esc(r.text) + "</p>" +
+                '<footer class="review-meta">' +
+                  '<span class="avatar" aria-hidden="true">' + esc(r.name.charAt(0)) + "</span>" +
+                  '<span class="who"><span class="name">' + esc(r.name) + "</span>" +
+                  '<span class="place">' + esc(r.place) + "</span></span>" +
+                "</footer>" +
+              "</article>"
+            );
+          }).join("");
+          moreBtn.hidden = items.length <= shown;
+        }
+
+        filters.forEach(function (f) {
+          f.addEventListener("click", function () {
+            filters.forEach(function (o) {
+              o.classList.remove("is-active");
+              o.setAttribute("aria-selected", "false");
+            });
+            f.classList.add("is-active");
+            f.setAttribute("aria-selected", "true");
+            lang = f.getAttribute("data-lang");
+            shown = PAGE;
+            render();
+          });
+        });
+
+        moreBtn.addEventListener("click", function () {
+          shown += PAGE;
+          render();
+        });
+
+        render();
       })();
     </script>
   </body>

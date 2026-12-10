@@ -46,7 +46,7 @@ body {
   min-height: 100%;
   background-color: var(--bg);
   color: var(--text);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  font-family: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -57,7 +57,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 56px;
   padding: max(24px, env(safe-area-inset-top))
     max(20px, env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom))
@@ -165,8 +165,438 @@ body {
   opacity: 1;
 }
 
+
+
+/* ---------- Hero ---------- */
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4vh;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+
+/* ---------- Reviews ---------- */
+.reviews {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.reviews-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 4.5vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.filters {
+  margin-top: 14px;
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.filter {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.filter:hover {
+  color: var(--text);
+}
+
+.filter.is-active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.filter:focus-visible,
+.show-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.review-list {
+  width: 100%;
+  columns: 1;
+  column-gap: 14px;
+}
+
+.review {
+  break-inside: avoid;
+  margin: 0 0 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rise 0.35s ease backwards;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review { animation: none; }
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.stars svg.on { fill: var(--accent); }
+.stars svg.off { fill: var(--border); }
+
+.review-text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.review[lang="hi"] .review-text {
+  font-family: "Noto Sans Devanagari", "Inter", sans-serif;
+  line-height: 1.75;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.place {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.show-more {
+  appearance: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 22px;
+  min-height: 46px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease;
+}
+
+.show-more:hover {
+  background-color: var(--surface);
+}
+
+.show-more[hidden] {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding-bottom: 8px;
+}
+
+.footer p {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Tagline ---------- */
+.reviews-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ---------- Larger screens ---------- */
 @media (min-width: 640px) {
   .card {
     padding: 48px 36px 40px;
+  }
+
+  .page {
+    gap: 72px;
+  }
+
+  .review-list {
+    columns: 2;
+  }
+}
+
+/* Desktop: one shared content width, horizontal download card,
+   stats as a single divided panel, reviews header split left/right */
+@media (min-width: 900px) {
+  .page {
+    gap: 88px;
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+
+  .hero {
+    max-width: 1040px;
+    gap: 20px;
+    padding-top: 0;
+  }
+
+  .stats {
+    max-width: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 28px 16px;
+    gap: 6px;
+  }
+
+  .stat + .stat {
+    border-left: 1px solid var(--border);
+  }
+
+  .stat-value {
+    font-size: 2.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+  }
+
+  .card {
+    max-width: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 40px;
+    padding: 36px 40px;
+    background-image: radial-gradient(
+      120% 160% at 0% 0%,
+      var(--accent-soft) 0%,
+      transparent 55%
+    );
+  }
+
+  .brand {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .app-icon {
+    width: 104px;
+    height: 104px;
+    border-radius: 26px;
+  }
+
+  .app-name {
+    font-size: 2rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+    max-width: 34ch;
+  }
+
+  .action {
+    width: auto;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .download-btn {
+    width: auto;
+    padding: 16px 28px;
+    min-height: 58px;
+    font-size: 1.0625rem;
+    box-shadow: 0 8px 24px rgba(184, 107, 29, 0.25);
+  }
+
+  .download-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .status-text {
+    max-width: 260px;
+    text-align: center;
+  }
+
+  .reviews {
+    gap: 32px;
+  }
+
+  .reviews-head {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .reviews-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .filters {
+    margin-top: 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .review-list {
+    columns: 3;
+    column-gap: 18px;
+  }
+
+  .review {
+    margin-bottom: 18px;
+    padding: 22px 22px 20px;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .review:hover {
+    border-color: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+
+  .review-text {
+    font-size: 1rem;
+  }
+
+  .footer {
+    width: 100%;
+    max-width: 1040px;
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
   }
 }
