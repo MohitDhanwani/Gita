@@ -1,0 +1,172 @@
+/* Theme tokens aligned with src/constants/theme.ts */
+:root {
+  --bg: #fbf9f5;
+  --surface: #f4f0e8;
+  --surface-elevated: #ece6da;
+  --text: #181715;
+  --text-secondary: #54504a;
+  --text-muted: #8d877e;
+  --accent: #b86b1d;
+  --accent-hover: #a15c17;
+  --accent-active: #8b4e12;
+  --accent-soft: #f3e7d7;
+  --accent-text: #ffffff;
+  --border: #e5dfd3;
+  --shadow: 0 10px 30px rgba(24, 23, 21, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110;
+    --surface: #1a1917;
+    --surface-elevated: #23211e;
+    --text: #f2efe9;
+    --text-secondary: #b2aca2;
+    --text-muted: #7b756d;
+    --accent: #dfa048;
+    --accent-hover: #e7ae5e;
+    --accent-active: #c88d3a;
+    --accent-soft: #2b2216;
+    --accent-text: #111110;
+    --border: #272522;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 24px 32px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  background-color: var(--bg);
+}
+
+.app-name {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.action {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.download-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.download-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.download-btn:active {
+  background-color: var(--accent-active);
+  transform: scale(0.985);
+}
+
+.download-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.download-icon {
+  flex-shrink: 0;
+}
+
+.status-text {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.status-text.visible {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 48px 36px 40px;
+  }
+}

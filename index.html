@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Bhagavad Gita Paath</title>
+    <meta
+      name="description"
+      content="Download the Bhagavad Gita Paath Android app."
+    />
+
+    <!-- Theme & Link Preview Metadata -->
+    <meta name="theme-color" content="#FBF9F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bhagavad Gita Paath" />
+    <meta
+      property="og:description"
+      content="Download the Bhagavad Gita Paath Android app."
+    />
+    <meta property="og:image" content="./assets/icon.png" />
+
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/icon.png" />
+
+    <!-- Typography matching the mobile app (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-label="Bhagavad Gita Paath Download">
+        <header class="brand">
+          <img
+            src="./assets/icon.png"
+            alt="Bhagavad Gita Paath app icon"
+            class="app-icon"
+            width="88"
+            height="88"
+          />
+          <h1 class="app-name">Bhagavad Gita Paath</h1>
+        </header>
+
+        <div class="action">
+          <a
+            id="download-btn"
+            class="download-btn"
+            href="./downloads/bhagavad-gita-paath.apk"
+            download="Bhagavad-Gita-Paath.apk"
+          >
+            <svg
+              class="download-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="download-label">Download Bhagavad Gita App</span>
+          </a>
+
+          <p id="download-status" class="status-text" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script>
+      (function () {
+        var config = window.GITA_APP_CONFIG || {};
+        var btn = document.getElementById("download-btn");
+        var label = document.getElementById("download-label");
+        var status = document.getElementById("download-status");
+
+        var apkUrl = config.apkUrl || "./downloads/bhagavad-gita-paath.apk";
+        var fileName = config.fileName || "Bhagavad-Gita-Paath.apk";
+
+        btn.setAttribute("href", apkUrl);
+        btn.setAttribute("download", fileName);
+
+        btn.addEventListener("click", function () {
+          label.textContent = "Starting Download...";
+          status.textContent = "Your Android app download should begin shortly.";
+          status.classList.add("visible");
+
+          window.setTimeout(function () {
+            label.textContent = "Download Bhagavad Gita App";
+          }, 3000);
+        });
+      })();
+    </script>
+  </body>
+</html>
